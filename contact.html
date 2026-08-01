@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak Kami - Kosmetik Nasta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Kosmetik <span>Nasta</span></h2>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="products.html">Produk</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html" class="active-link">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Hubungi Kami</h1>
+            <p>Ada pertanyaan tentang produk, skincare routine, atau ingin jadi reseller? Kami siap membantu!</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span> <span>Kontak</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT INFO CARDS -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-info-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>hello@nasta.id</p>
+                    <p>support@nasta.id</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon"></div>
+                    <h3>WhatsApp</h3>
+                    <p>0812-3456-7890</p>
+                    <span class="contact-hours">Senin - Jumat, 09:00 - 17:00</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Alamat Kantor</h3>
+                    <p>Jl. La Temme No. 11</p>
+                    <p>Kendari, Sulawesi Tenggara 93111</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🕐</div>
+                    <h3>Jam Operasional</h3>
+                    <p>Senin - Jumat: 09:00 - 17:00</p>
+                    <p>Sabtu: 09:00 - 14:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM & MAP -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- FORM -->
+                <div class="contact-form-wrapper">
+                    <div class="section-title">
+                        <h2>Kirim Pesan</h2>
+                        <p>Isi formulir di bawah ini dan tim kami akan membalas dalam 1x24 jam.</p>
+                    </div>
+
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nama Lengkap *</label>
+                                <input type="text" id="name" name="name" required placeholder="Masukkan nama kamu">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="email@contoh.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Nomor WhatsApp</label>
+                                <input type="tel" id="phone" name="phone" placeholder="0812-xxxx-xxxx">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subjek *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Pilih subjek</option>
+                                    <option value="produk">Pertanyaan Produk</option>
+                                    <option value="skincare">Konsultasi Skincare</option>
+                                    <option value="reseller">Jadi Reseller</option>
+                                    <option value="kerjasama">Kerjasama Bisnis</option>
+                                    <option value="komplain">Komplain & Feedback</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Pesan *</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="Tulis pesan kamu di sini..."></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy">Saya setuju dengan <a href="#">Kebijakan Privasi</a> dan <a href="#">Syarat & Ketentuan</a> Nasta.</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-submit">Kirim Pesan</button>
+                    </form>
+
+                    <!-- Success Message (hidden by default) -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">✅</div>
+                        <h3>Pesan Terkirim!</h3>
+                        <p>Terima kasih sudah menghubungi kami. Tim Nasta akan membalas pesan kamu dalam 1x24 jam.</p>
+                    </div>
+                </div>
+
+                <!-- MAP -->
+                <div class="contact-map-wrapper">
+                    <div class="section-title">
+                        <h2>Lokasi Kami</h2>
+                        <p>Kunjungi kantor kami atau kirim produk untuk dikembalikan.</p>
+                    </div>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.721234567890!2d122.4926554!3d-4.0457665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d988db3941bb58f%3A0xfdf2b0b67f01c1eb!2sUniversitas%20Nahdlatul%20Ulama%20Sulawesi%20Tenggara!5e0!3m2!1sid!2sid!4v1234567890123!5m2!1sid!2sid" 
+                            width="100%" 
+                            height="450" 
+                            style="border:0; border-radius: 16px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="social-section">
+                        <h3>Ikuti Kami</h3>
+                        <p>Dapatkan update terbaru dan tips skincare di media sosial kami.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link">📷 Instagram</a>
+                            <a href="#" class="social-link">🎵 TikTok</a>
+                            <a href="#" class="social-link">📘 Facebook</a>
+                            <a href="#" class="social-link">🐦 Twitter</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pertanyaan yang Sering Ditanya</h2>
+                <p>Jawaban untuk pertanyaan umum seputar produk dan layanan kami.</p>
+            </div>
+
+            <div class="faq-container">
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Apakah semua produk Nasta sudah bersertifikat Halal?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ya, 100% produk Kosmetik Nasta sudah bersertifikat Halal MUI dan terdaftar di BPOM. Kamu bisa mengecek nomor notifikasi BPOM di kemasan produk atau di website resmi BPOM.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Berapa lama pengiriman produk?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Pengiriman dalam kota Kendari: 1-2 hari kerja. Luar kota (Sulawesi): 2-4 hari kerja. Luar Pulau Sulawesi: 4-7 hari kerja. Kami bekerjasama dengan JNE, J&T, dan SiCepat.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Apakah produk Nasta aman untuk kulit sensitif?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ya! Semua produk Nasta diformulasikan khusus untuk kulit berjerawat dan sensitif. Kami menggunakan bahan-bahan yang gentle, fragrance-free, dan sudah melalui dermatological testing. Namun, kami tetap menyarankan untuk melakukan patch test terlebih dahulu.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Bagaimana cara menjadi reseller Nasta?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Kami membuka kesempatan menjadi reseller dengan minimum order 10 pcs. Silakan hubungi kami via WhatsApp di 0812-3456-7890 atau email ke reseller@nasta.id untuk mendapatkan katalog harga dan syarat ketentuan.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Apakah bisa retur produk jika tidak cocok?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Kami menerima retur dalam waktu 7 hari setelah produk diterima dengan syarat: produk belum dibuka/disegel masih utuh, dan ada alasan yang valid (misal: alergi, produk rusak). Silakan hubungi customer service kami untuk proses retur.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Apakah Nasta melakukan animal testing?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Tidak, Kosmetik Nasta adalah brand 100% cruelty-free. Kami tidak melakukan pengujian pada hewan di tahap manapun, baik bahan baku maupun produk jadi. Kami menggunakan metode alternatif yang lebih etis dan modern.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <h2>Siap Mulai Perjalanan Kulit Sehatmu?</h2>
+        <p>Konsultasikan masalah kulit berjerawatmu dan dapatkan rekomendasi rutin skincare yang tepat.</p>
+        <a href="products.html" class="btn-white">Jelajahi Produk</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Kosmetik Nasta</h3>
+                <p>Skincare halal, vegan, dan cruelty-free yang diformulasikan khusus untuk kulit berjerawat dan berminyak di Indonesia.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#">Cleanser</a></li>
+                    <li><a href="#">Serum</a></li>
+                    <li><a href="#">Moisturizer</a></li>
+                    <li><a href="#">Sunscreen</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="#">📧 hello@nasta.id</a></li>
+                    <li><a href="#">📱 0812-3456-7890</a></li>
+                    <li><a href="#"> Kendari, Sulawesi Tenggara</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kosmetik Nasta. Dibuat untuk Tugas Kuliah Web Development.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

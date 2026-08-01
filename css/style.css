@@ -1,0 +1,2781 @@
+/* ============================================
+   KOSMETIK NASTA - Main Stylesheet
+   Tugas Kuliah Web Development
+   ============================================ */
+
+/* --- 1. RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Supaya klik link navbar scroll-nya halus */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F9F9F9;
+    color: #333333;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    color: #2c3e50;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Utility class untuk membatasi lebar konten */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Section title yang dipakai di semua halaman */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Garis hijau kecil di bawah judul */
+.section-title h2::after {
+    content: '';
+    width: 60px;
+    height: 3px;
+    background-color: #8A9A5B;
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.section-title p {
+    color: #777;
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* --- 2. NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Biar navbar selalu di atas */
+}
+
+.logo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #8A9A5B;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #2c3e50;
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #555;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+/* Efek garis bawah saat hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #8A9A5B;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #8A9A5B;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Tombol hamburger untuk HP (disembunyikan di desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+
+/* --- 3. HERO SECTION --- */
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(135deg, rgba(163, 177, 138, 0.25), rgba(224, 242, 254, 0.5)),
+                url('../images/hero-banner.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-text {
+    max-width: 700px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.hero-text h1 em {
+    color: #8A9A5B;
+    font-style: normal;
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    color: #555;
+    margin-bottom: 35px;
+}
+
+/* Tombol utama */
+.btn-primary {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: #8A9A5B;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(138, 154, 91, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #73824b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(138, 154, 91, 0.4);
+}
+
+/* Tombol outline (varian kedua) */
+.btn-outline {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: transparent;
+    color: #8A9A5B;
+    border: 2px solid #8A9A5B;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 15px;
+}
+
+.btn-outline:hover {
+    background-color: #8A9A5B;
+    color: #ffffff;
+}
+
+
+/* --- 4. KEUNGGULAN / WHY US SECTION --- */
+.features {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 40px 25px;
+    border-radius: 16px;
+    background-color: #f9f9f9;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+}
+
+.feature-icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+
+/* --- 5. PRODUK UNGGULAN --- */
+.products-preview {
+    padding: 80px 20px;
+    background-color: #f4f7f0; /* Hijau sangat muda */
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+    width: 100%;
+    height: 280px;
+    background-color: #e8ede0; /* Placeholder warna */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.product-info {
+    padding: 25px;
+}
+
+.product-tag {
+    display: inline-block;
+    background-color: #e8ede0;
+    color: #8A9A5B;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-info h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #8A9A5B;
+}
+
+
+/* --- 6. BANNER CTA (Call to Action) --- */
+.cta-banner {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #8A9A5B, #6b7a45);
+    text-align: center;
+    color: #ffffff;
+}
+
+.cta-banner h2 {
+    color: #ffffff;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.cta-banner p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-white {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: #ffffff;
+    color: #8A9A5B;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-white:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+
+/* --- 7. TESTIMONI --- */
+.testimonials {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background-color: #f9f9f9;
+    padding: 35px;
+    border-radius: 16px;
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: #8A9A5B;
+    opacity: 0.2;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    line-height: 1;
+}
+
+.testimonial-card p {
+    font-size: 0.95rem;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #8A9A5B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.author-info h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.author-info span {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+
+/* --- 8. FOOTER --- */
+footer {
+    background-color: #2c3e50;
+    color: #ccc;
+    padding: 60px 20px 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.footer-links h4 {
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #8A9A5B;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #3d5166;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+
+/* --- 9. ANIMASI --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- 10. RESPONSIVE (TAMPILAN HP & TABLET) --- */
+
+/* Tablet */
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* HP / Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    /* Tampilkan hamburger, sembunyikan menu */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none; /* Akan di-toggle oleh JavaScript */
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        gap: 15px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    .features-grid,
+    .products-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .section-title h2 {
+        font-size: 1.7rem;
+    }
+
+    .btn-outline {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+
+/* ============================================
+   PRODUCTS PAGE STYLES
+   ============================================ */
+
+/* Page Banner */
+.page-banner {
+    background: linear-gradient(135deg, rgba(163, 177, 138, 0.3), rgba(224, 242, 254, 0.5));
+    padding: 80px 20px 60px;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.page-banner p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.breadcrumb a {
+    color: #8A9A5B;
+    transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: #73824b;
+}
+
+.breadcrumb span {
+    margin: 0 8px;
+}
+
+/* Active link di navbar */
+.active-link {
+    color: #8A9A5B !important;
+}
+
+.active-link::after {
+    width: 100% !important;
+}
+
+
+/* Filter Bar */
+.products-section {
+    padding: 60px 20px;
+    background-color: #F9F9F9;
+}
+
+.filter-bar {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.filter-bar h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    background-color: #f4f7f0;
+    color: #555;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #e8ede0;
+    color: #8A9A5B;
+}
+
+.filter-btn.active {
+    background-color: #8A9A5B;
+    color: #ffffff;
+    border-color: #8A9A5B;
+}
+
+
+/* Grid Produk Full */
+.products-grid-full {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card-full {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-full:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Animasi saat filter */
+.product-card-full.hide {
+    display: none;
+}
+
+.product-img-full {
+    width: 100%;
+    height: 200px;
+    background-color: #e8ede0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+/* Badge produk */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #8A9A5B;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-badge.new {
+    background-color: #E0F2FE;
+    color: #0284c7;
+}
+
+.product-badge.best {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.product-info-full {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-category {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8A9A5B;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.product-info-full h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.product-info-full p {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.rating {
+    font-size: 0.8rem;
+    color: #f59e0b;
+}
+
+.rating span {
+    color: #999;
+    font-size: 0.75rem;
+    margin-left: 4px;
+}
+
+.product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.product-tags span {
+    font-size: 0.7rem;
+    background-color: #f4f7f0;
+    color: #6b7a45;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.btn-add-cart {
+    width: 100%;
+    padding: 10px;
+    background-color: transparent;
+    color: #8A9A5B;
+    border: 2px solid #8A9A5B;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.btn-add-cart:hover {
+    background-color: #8A9A5B;
+    color: #ffffff;
+}
+
+.no-products {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+    font-size: 1rem;
+}
+
+
+/* Info Section */
+.product-info-section {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-card {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #f9f9f9;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    background-color: #f4f7f0;
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.info-card h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.info-card p {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.6;
+}
+
+
+/* RESPONSIVE - PRODUCTS PAGE */
+@media (max-width: 992px) {
+    .products-grid-full {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-banner h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-grid-full {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .filter-bar {
+        padding: 20px;
+    }
+
+    .filter-btn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+
+    .page-banner {
+        padding: 60px 20px 40px;
+    }
+
+    .page-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid-full {
+        grid-template-columns: 1fr;
+    }
+
+    .product-img-full {
+        height: 250px;
+    }
+}
+
+/* ============================================
+   ABOUT PAGE STYLES
+   ============================================ */
+
+/* Our Story Section */
+.about-story {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.story-image {
+    position: relative;
+}
+
+.story-placeholder {
+    width: 100%;
+    height: 450px;
+    background: linear-gradient(135deg, #e8ede0, #E0F2FE);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 15px 40px rgba(138, 154, 91, 0.2);
+}
+
+.story-tag {
+    display: inline-block;
+    background-color: #e8ede0;
+    color: #8A9A5B;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.story-content h2 {
+    font-size: 2.2rem;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.story-content p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.story-content strong {
+    color: #8A9A5B;
+}
+
+
+/* Filosofi Nama */
+.name-philosophy {
+    padding: 80px 20px;
+    background-color: #f4f7f0;
+}
+
+.name-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.name-card {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.name-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(138, 154, 91, 0.15);
+}
+
+.name-letter {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #8A9A5B, #6b7a45);
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.name-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #2c3e50;
+}
+
+.name-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.7;
+}
+
+
+/* Visi & Misi */
+.vision-mission {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.vm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.vm-card {
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f4f7f0, #ffffff);
+    border: 2px solid #e8ede0;
+}
+
+.vm-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.vm-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.vm-card p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.vm-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.vm-card li {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+
+/* Brand Values */
+.brand-values {
+    padding: 80px 20px;
+    background-color: #f4f7f0;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.value-card {
+    background-color: #ffffff;
+    padding: 35px 25px;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    border-color: #8A9A5B;
+    box-shadow: 0 12px 30px rgba(138, 154, 91, 0.15);
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.value-card h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.value-card p {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.6;
+}
+
+
+/* Our Team */
+.our-team {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-card {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #f9f9f9;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    background-color: #f4f7f0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.team-avatar {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #8A9A5B, #6b7a45);
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 20px rgba(138, 154, 91, 0.3);
+}
+
+.team-card h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.team-role {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #8A9A5B;
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.team-card p {
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+
+/* Timeline */
+.timeline-section {
+    padding: 80px 20px;
+    background-color: #f4f7f0;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 40px;
+}
+
+/* Garis vertikal timeline */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: #8A9A5B;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background-color: #8A9A5B;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #8A9A5B;
+}
+
+.timeline-content {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-year {
+    display: inline-block;
+    background-color: #e8ede0;
+    color: #8A9A5B;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.timeline-content h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+
+/* RESPONSIVE - ABOUT PAGE */
+@media (max-width: 992px) {
+    .story-grid,
+    .name-grid,
+    .vm-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .values-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-placeholder {
+        height: 350px;
+    }
+
+    .story-content h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .values-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-placeholder {
+        height: 280px;
+        font-size: 5rem;
+    }
+
+    .vm-card,
+    .name-card {
+        padding: 30px 20px;
+    }
+
+    .timeline {
+        padding-left: 30px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-dot {
+        left: -28px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeline-content {
+        padding: 20px;
+    }
+}
+
+/* ============================================
+   BLOG PAGE STYLES
+   ============================================ */
+
+/* Blog Section Layout */
+.blog-section {
+    padding: 60px 20px;
+    background-color: #F9F9F9;
+}
+
+.blog-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Featured Article */
+.featured-article {
+    background-color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+}
+
+.featured-article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.featured-img {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, #e8ede0, #E0F2FE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+}
+
+.featured-content {
+    padding: 35px;
+}
+
+.featured-content h2 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.featured-content h2 a {
+    color: #2c3e50;
+    transition: color 0.3s;
+}
+
+.featured-content h2 a:hover {
+    color: #8A9A5B;
+}
+
+.featured-content p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+
+/* Article Category Tag */
+.article-category {
+    display: inline-block;
+    background-color: #e8ede0;
+    color: #8A9A5B;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+
+/* Article Meta */
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+
+/* Read More Button */
+.btn-read-more {
+    display: inline-block;
+    color: #8A9A5B;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.btn-read-more:hover {
+    color: #73824b;
+    transform: translateX(5px);
+}
+
+
+/* Articles Grid */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.article-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.article-img {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #e8ede0, #E0F2FE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+}
+
+.article-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-content h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.article-content h3 a {
+    color: #2c3e50;
+    transition: color 0.3s;
+}
+
+.article-content h3 a:hover {
+    color: #8A9A5B;
+}
+
+.article-content p {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.page-link {
+    padding: 10px 16px;
+    background-color: #ffffff;
+    color: #555;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.page-link:hover {
+    background-color: #8A9A5B;
+    color: #ffffff;
+}
+
+.page-link.active {
+    background-color: #8A9A5B;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   SIDEBAR
+   ============================== */
+.blog-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sidebar-widget {
+    background-color: #ffffff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-widget h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #2c3e50;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8ede0;
+}
+
+
+/* Search Form */
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 2px solid #e8ede0;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.search-input:focus {
+    border-color: #8A9A5B;
+}
+
+.search-btn {
+    padding: 10px 16px;
+    background-color: #8A9A5B;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.search-btn:hover {
+    background-color: #73824b;
+}
+
+
+/* Category List */
+.category-list {
+    list-style: none;
+}
+
+.category-list li {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #f0f0f0;
+}
+
+.category-list li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.category-list a {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.category-list a:hover {
+    color: #8A9A5B;
+}
+
+.category-list span {
+    color: #999;
+    font-size: 0.8rem;
+}
+
+
+/* Popular Posts */
+.popular-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.popular-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.popular-img {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #e8ede0, #E0F2FE);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.popular-info h5 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.popular-info h5 a {
+    color: #2c3e50;
+    transition: color 0.3s;
+}
+
+.popular-info h5 a:hover {
+    color: #8A9A5B;
+}
+
+.popular-info span {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+
+/* Newsletter Widget */
+.newsletter-widget {
+    background: linear-gradient(135deg, #8A9A5B, #6b7a45);
+    color: #ffffff;
+}
+
+.newsletter-widget h4 {
+    color: #ffffff;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.newsletter-widget p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    opacity: 0.95;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-input {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    background-color: #ffffff;
+}
+
+.newsletter-widget .btn-primary {
+    background-color: #ffffff;
+    color: #8A9A5B;
+    width: 100%;
+}
+
+.newsletter-widget .btn-primary:hover {
+    background-color: #f0f0f0;
+}
+
+
+/* Tag Cloud */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-cloud a {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #f4f7f0;
+    color: #6b7a45;
+    font-size: 0.8rem;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.tag-cloud a:hover {
+    background-color: #8A9A5B;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   RESPONSIVE - BLOG PAGE
+   ============================== */
+@media (max-width: 992px) {
+    .blog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-img {
+        height: 250px;
+    }
+
+    .featured-content h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-content {
+        padding: 25px;
+    }
+
+    .article-content {
+        padding: 20px;
+    }
+
+    .sidebar-widget {
+        padding: 25px 20px;
+    }
+}
+
+/* ============================================
+   CONTACT PAGE STYLES
+   ============================================ */
+
+/* Contact Info Cards */
+.contact-info-section {
+    padding: 60px 20px;
+    background-color: #ffffff;
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #f4f7f0, #ffffff);
+    padding: 35px 25px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid #e8ede0;
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(138, 154, 91, 0.15);
+    border-color: #8A9A5B;
+}
+
+.contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.contact-card p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.contact-hours {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: #8A9A5B;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+
+/* Contact Form & Map Layout */
+.contact-form-section {
+    padding: 60px 20px;
+    background-color: #F9F9F9;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Contact Form */
+.contact-form-wrapper {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid #e8ede0;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border 0.3s;
+    background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #8A9A5B;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.form-checkbox label {
+    font-size: 0.85rem;
+    color: #666;
+    cursor: pointer;
+}
+
+.form-checkbox a {
+    color: #8A9A5B;
+    text-decoration: underline;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+
+/* Success Message */
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #e8ede0, #f4f7f0);
+    border-radius: 16px;
+    margin-top: 20px;
+}
+
+.success-message.show {
+    display: block;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.success-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.success-message h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    color: #8A9A5B;
+    margin-bottom: 10px;
+}
+
+.success-message p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+
+/* Map & Social */
+.contact-map-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.map-container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.social-section {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.social-section h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.social-section p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.social-link {
+    display: block;
+    padding: 12px 20px;
+    background-color: #f4f7f0;
+    color: #6b7a45;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.social-link:hover {
+    background-color: #8A9A5B;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+
+/* FAQ Section */
+.faq-section {
+    padding: 80px 20px;
+    background-color: #ffffff;<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Kosmetik Nasta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Kosmetik <span>Nasta</span></h2>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active-link">Tentang Kami</a></li>
+                <li><a href="products.html">Produk</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Tentang Kosmetik Nasta</h1>
+            <p>Kecantikan yang bersih, aman, dan penuh kebaikan — untuk kamu dan bumi.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span> <span>Tentang Kami</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="about-story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-image">
+                    <div class="story-placeholder">🌿</div>
+                </div>
+                <div class="story-content">
+                    <span class="story-tag">Our Story</span>
+                    <h2>Bermula dari keresahan seorang gadis berjerawat.</h2>
+                    <p>Kosmetik Nasta lahir di tahun 2024 dari pengalaman pribadi sang pendiri, <strong>Nastain Koiman</strong>, yang selama bertahun-tahun bergulat dengan kulit berjerawat dan berminyak. Ia mencoba berbagai produk — dari yang murah hingga mahal — namun banyak yang justru membuat kulitnya semakin iritasi, atau mengandung bahan yang tidak sesuai dengan prinsip kehalalannya.</p>
+                    <p>"Kenapa ya, susah banget cari skincare yang <em>halal, vegan, aman untuk jerawat,</em> dan harganya masuk akal?" — itulah pertanyaan yang terus menghantuinya.</p>
+                    <p>Dari situlah <strong>Nasta</strong> hadir: singkatan dari <em>Nastain Koiman</em> dan <em>Asta</em> (bahasa Sanskerta yang berarti "delapan", melambangkan 8 nilai utama kami). Kami percaya, setiap orang berhak mendapatkan kulit sehat tanpa harus mengorbankan keyakinan, nilai, atau lingkungan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILOSOFI NAMA -->
+    <section class="name-philosophy">
+        <div class="container">
+            <div class="section-title">
+                <h2>Makna di Balik "Nasta"</h2>
+                <p>Nama kami bukan sekadar merek, tapi sebuah janji.</p>
+            </div>
+            <div class="name-grid">
+                <div class="name-card">
+                    <div class="name-letter">N</div>
+                    <h3>Nastain Koiman</h3>
+                    <p>Nama pendiri kami. Representasi dari setiap perempuan Indonesia yang ingin tampil percaya diri dengan kulit sehatnya.</p>
+                </div>
+                <div class="name-card">
+                    <div class="name-letter">A</div>
+                    <h3>Asta (Delapan)</h3>
+                    <p>Bahasa Sanskerta untuk angka 8. Melambangkan 8 nilai utama kami: Halal, Vegan, Aman, Efektif, Jujur, Ramah Lingkungan, Terjangkau, dan Peduli.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISI & MISI -->
+    <section class="vision-mission">
+        <div class="container">
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <div class="vm-icon">👁️</div>
+                    <h3>Visi Kami</h3>
+                    <p>Menjadi brand skincare halal dan vegan terpercaya di Indonesia yang membuktikan bahwa kecantikan sejati lahir dari kebaikan — untuk diri sendiri, sesama, dan alam.</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-icon">🎯</div>
+                    <h3>Misi Kami</h3>
+                    <ul>
+                        <li>✅ Memformulasikan skincare yang aman khusus untuk kulit berjerawat & berminyak.</li>
+                        <li>✅ Menjamin 100% produk bersertifikat Halal MUI & terdaftar BPOM.</li>
+                        <li>✅ Menggunakan bahan vegan & cruelty-free tanpa kompromi.</li>
+                        <li>✅ Edukasi masyarakat tentang skincare yang benar dan aman.</li>
+                        <li>✅ Mengurangi jejak karbon melalui kemasan ramah lingkungan.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NILAI-NILAI BRAND -->
+    <section class="brand-values">
+        <div class="container">
+            <div class="section-title">
+                <h2>8 Nilai Utama Nasta</h2>
+                <p>Prinsip yang kami pegang teguh dalam setiap produk yang dibuat.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">☪️</div>
+                    <h4>Halal</h4>
+                    <p>Setiap bahan dan proses produksi tersertifikasi Halal MUI.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌿</div>
+                    <h4>Vegan</h4>
+                    <p>Tanpa bahan hewani. Murni dari tumbuhan dan mineral alami.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🛡️</div>
+                    <h4>Aman</h4>
+                    <p>Terdaftar BPOM, non-comedogenic, dan dermatologically tested.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">✨</div>
+                    <h4>Efektif</h4>
+                    <p>Diformulasikan dengan bahan aktif terbukti klinis untuk jerawat.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💎</div>
+                    <h4>Jujur</h4>
+                    <p>Transparan soal komposisi, harga, dan klaim produk kami.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h4>Ramah Lingkungan</h4>
+                    <p>Kemasan daur ulang & mengurangi plastik sekali pakai.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💰</div>
+                    <h4>Terjangkau</h4>
+                    <p>Skincare berkualitas tidak harus mahal. Aksesibel untuk semua.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h4>Peduli</h4>
+                    <p>Sebagian profit kami donasikan untuk edukasi skincare gratis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIM / PENDIRI -->
+    <section class="our-team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Di Balik Nasta</h2>
+                <p>Tim kecil dengan mimpi besar untuk kecantikan Indonesia.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">NA</div>
+                    <h4>Nastain Koiman</h4>
+                    <span class="team-role">Founder & Formulator</span>
+                    <p>Lulusan Farmasi yang passionate di dunia skincare. Percaya bahwa kulit sehat adalah investasi terbaik.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">DR</div>
+                    <h4>dr. Rani Kusuma</h4>
+                    <span class="team-role">Dermatologist Advisor</span>
+                    <p>Dokter spesialis kulit yang memastikan setiap formula aman dan efektif untuk kulit berjerawat.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">SF</div>
+                    <h4>Siti Fatimah</h4>
+                    <span class="team-role">Halal & Compliance Officer</span>
+                    <p>Memastikan setiap produk memenuhi standar Halal MUI dan regulasi BPOM.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">MH</div>
+                    <h4>Maya Hartono</h4>
+                    <span class="team-role">Creative Director</span>
+                    <p>Desainer yang menerjemahkan nilai "clean beauty" ke dalam setiap visual brand Nasta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE PERJALANAN -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perjalanan Kami</h2>
+                <p>Dari ide di dapur kecil hingga dipercaya ribuan pelanggan.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024</span>
+                        <h4>Awal Mula</h4>
+                        <p>Nastain Koiman mulai meracik formula skincare pertama di dapur rumahnya untuk mengatasi jerawatnya sendiri.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2025</span>
+                        <h4>Launch Produk Pertama</h4>
+                        <p>Nasta Gentle Acne Cleanser diluncurkan dan langsung mendapat 1000+ pre-order dalam seminggu.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2025</span>
+                        <h4>Sertifikasi Halal & BPOM</h4>
+                        <p>Seluruh rangkaian produk resmi mendapat sertifikat Halal MUI dan nomor notifikasi BPOM.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2026</span>
+                        <h4>Ekspansi & Komunitas</h4>
+                        <p>Memiliki 8 produk unggulan, 10.000+ pelanggan setia, dan komunitas "Nasta Skin Squad" di seluruh Indonesia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <h2>Mau Jadi Bagian dari Perjalanan Kami?</h2>
+        <p>Bergabunglah dengan ribuan perempuan Indonesia yang sudah merasakan kebaikan Nasta.</p>
+        <a href="products.html" class="btn-white">Jelajahi Produk</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Kosmetik Nasta</h3>
+                <p>Skincare halal, vegan, dan cruelty-free yang diformulasikan khusus untuk kulit berjerawat dan berminyak di Indonesia.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#">Cleanser</a></li>
+                    <li><a href="#">Serum</a></li>
+                    <li><a href="#">Moisturizer</a></li>
+                    <li><a href="#">Sunscreen</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="#">📧 hello@nasta.id</a></li>
+                    <li><a href="#">📱 0812-3456-7890</a></li>
+                    <li><a href="#">📍 Jakarta, Indonesia</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kosmetik Nasta. Dibuat untuk Tugas Kuliah Web Development.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.faq-item:hover {
+    background-color: #f4f7f0;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 20px 25px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #2c3e50;
+    text-align: left;
+}
+
+.faq-icon {
+    font-size: 1.5rem;
+    color: #8A9A5B;
+    font-weight: 700;
+    transition: transform 0.3s;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 0 25px 20px;
+}
+
+.faq-answer p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE - CONTACT PAGE */
+@media (max-width: 992px) {
+    .contact-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-wrapper {
+        padding: 30px 20px;
+    }
+
+    .social-links {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-question {
+        font-size: 0.9rem;
+        padding: 18px 20px;
+    }
+}
+
+/* Update untuk gambar produk */
+.product-img {
+    width: 100%;
+    height: 280px;
+    background-color: #e8ede0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.05);
+}
+
+/* Update untuk feature icons */
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ============================================
+   ABOUT PAGE - IMAGE UPDATES
+   ============================================ */
+
+/* Story Image */
+.story-placeholder {
+    width: 100%;
+    height: 450px;
+    background-color: #e8ede0; /* Warna fallback jika gambar belum ada */
+    border-radius: 20px;
+    overflow: hidden; /* Penting: agar gambar tidak keluar dari border-radius */
+    box-shadow: 0 15px 40px rgba(138, 154, 91, 0.2);
+    display: block; /* Hapus flex center yang lama */
+}
+
+.story-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar mengisi kotak tanpa gepeng */
+    transition: transform 0.5s ease;
+}
+
+.story-placeholder:hover img {
+    transform: scale(1.03); /* Efek zoom halus saat hover */
+}
+
+
+/* Visi Misi Icons */
+.vm-icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vm-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Value Icons (8 Nilai Utama) */
+.value-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    background-color: #f4f7f0;
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.value-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Team Avatars (Foto Profil) */
+.team-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden; /* Wajib agar foto jadi bulat sempurna */
+    box-shadow: 0 8px 20px rgba(138, 154, 91, 0.2);
+    background-color: #e8ede0;
+    border: 4px solid #ffffff;
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memotong foto agar pas di lingkaran tanpa gepeng */
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-avatar img {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   PRODUCTS PAGE - IMAGE UPDATES
+   ============================================ */
+
+/* Perbaiki product-img-full agar gambar tampil sempurna */
+.product-img-full {
+    width: 100%;
+    height: 220px;
+    background-color: #e8ede0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-img-full img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Efek zoom saat hover card */
+.product-card-full:hover .product-img-full img {
+    transform: scale(1.08);
+}
+
+/* Info Icons (4 Langkah Memilih Produk) */
+.info-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px;
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.info-card:hover .info-icon {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(138, 154, 91, 0.2);
+}
+
+/* ============================================
+   BLOG PAGE - IMAGE UPDATES
+   ============================================ */
+
+/* Featured Article Image */
+.featured-img {
+    width: 100%;
+    height: 320px;
+    background-color: #e8ede0;
+    overflow: hidden;
+}
+
+.featured-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.featured-article:hover .featured-img img {
+    transform: scale(1.03);
+}
+
+/* Article Card Images */
+.article-img {
+    width: 100%;
+    height: 180px;
+    background-color: #e8ede0;
+    overflow: hidden;
+}
+
+.article-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.article-card:hover .article-img img {
+    transform: scale(1.05);
+}
+
+/* Popular Posts Images */
+.popular-img {
+    width: 60px;
+    height: 60px;
+    background-color: #e8ede0;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.popular-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

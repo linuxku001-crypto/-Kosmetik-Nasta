@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - Kosmetik Nasta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Kosmetik <span>Nasta</span></h2>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="products.html" class="active-link">Produk</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Katalog Produk</h1>
+            <p>Temukan rangkaian skincare halal & vegan yang diformulasikan khusus untuk kulit berjerawat.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span> <span>Produk</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER & PRODUK -->
+    <section class="products-section">
+        <div class="container">
+            
+            <!-- Filter Kategori -->
+            <div class="filter-bar">
+                <h3>Filter Kategori:</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="cleanser">Cleanser</button>
+                    <button class="filter-btn" data-filter="toner">Toner</button>
+                    <button class="filter-btn" data-filter="serum">Serum</button>
+                    <button class="filter-btn" data-filter="moisturizer">Moisturizer</button>
+                    <button class="filter-btn" data-filter="sunscreen">Sunscreen</button>
+                    <button class="filter-btn" data-filter="treatment">Treatment</button>
+                </div>
+            </div>
+
+            <!-- Grid Produk -->
+            <div class="products-grid-full" id="productsGrid">
+
+                <!-- Produk 1 -->
+                <div class="product-card-full" data-category="cleanser">
+                    <div class="product-img-full">
+                        <img src="images/produk/cleanser.jpeg" alt="Nasta Gentle Acne Cleanser">
+                    </div>
+                    <div class="product-badge">Halal</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Cleanser</span>
+                        <h3>Gentle Acne Cleanser</h3>
+                        <p>Facial wash lembut dengan Tea Tree & Niacinamide untuk membersihkan kulit berjerawat tanpa membuat kering.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(128)</span></div>
+                            <span class="product-price">Rp 89.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>💧 Oil-Free</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card-full" data-category="toner">
+                    <div class="product-img-full">
+                        <img src="images/produk/toner.jpeg" alt="Tea Tree Balancing Toner">
+                    </div>
+                    <div class="product-badge new">New</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Toner</span>
+                        <h3>Tea Tree Balancing Toner</h3>
+                        <p>Toner eksfoliasi ringan dengan BHA 1% untuk mengangkat sel kulit mati dan mengecilkan pori.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(95)</span></div>
+                            <span class="product-price">Rp 105.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>🐰 Cruelty-Free</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card-full" data-category="serum">
+                    <div class="product-img-full">
+                        <img src="images/produk/Oil-Control Serum.jpeg" alt="Oil-Control Serum">
+                    </div>
+                    <div class="product-badge best">Best Seller</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Serum</span>
+                        <h3>Oil-Control Serum</h3>
+                        <p>Serum dengan Salicylic Acid 2% & Zinc untuk mengontrol minyak berlebih dan mencegah jerawat.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(210)</span></div>
+                            <span class="product-price">Rp 125.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>💧 Non-Comedogenic</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="product-card-full" data-category="moisturizer">
+                    <div class="product-img-full">
+                        <img src="images/produk/Soothing Moisturizer.jpeg" alt="Soothing Gel Moisturizer">
+                    </div>
+                    <div class="product-badge">Halal</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Moisturizer</span>
+                        <h3>Soothing Gel Moisturizer</h3>
+                        <p>Pelembap gel dengan Centella Asiatica & Aloe Vera untuk menenangkan kulit meradang akibat jerawat.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(176)</span></div>
+                            <span class="product-price">Rp 98.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>🌱 Fragrance-Free</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 5 -->
+                <div class="product-card-full" data-category="sunscreen">
+                    <div class="product-img-full">
+                        <img src="images/produk/sunscreen.jpeg" alt="Daily Shield SPF 50">
+                    </div>
+                    <div class="product-badge new">New</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Sunscreen</span>
+                        <h3>Daily Shield SPF 50</h3>
+                        <p>Sunscreen ringan dengan tekstur gel yang tidak lengket dan tidak meninggalkan whitecast.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐ <span>(84)</span></div>
+                            <span class="product-price">Rp 115.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>☀️ SPF 50 PA++++</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 6 -->
+                <div class="product-card-full" data-category="treatment">
+                    <div class="product-img-full">
+                        <img src="images/produk/spot-treatment.jpeg" alt="Acne Spot Treatment">
+                    </div>
+                    <div class="product-badge best">Best Seller</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Treatment</span>
+                        <h3>Acne Spot Treatment</h3>
+                        <p>Obat totol jerawat dengan Benzoyl Peroxide & Tea Tree Oil untuk mengempeskan jerawat dalam semalam.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(143)</span></div>
+                            <span class="product-price">Rp 75.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span> Vegan</span>
+                            <span>️ Halal</span>
+                            <span>⚡ Fast Acting</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 7 -->
+                <div class="product-card-full" data-category="treatment">
+                    <div class="product-img-full">
+                        <img src="images/produk/clay-mask.jpeg" alt="Purifying Clay Mask">
+                    </div>
+                    <div class="product-badge">Halal</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Treatment</span>
+                        <h3>Purifying Clay Mask</h3>
+                        <p>Masker lumpur dengan Kaolin & Charcoal untuk menarik kotoran dari dalam pori dan mengontrol minyak.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(102)</span></div>
+                            <span class="product-price">Rp 110.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>🌱 Natural Clay</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+                <!-- Produk 8 -->
+                <div class="product-card-full" data-category="serum">
+                    <div class="product-img-full">
+                        <img src="images/produk/centella-essence.jpeg" alt="Calming Centella Essence">
+                    </div>
+                    <div class="product-badge new">New</div>
+                    <div class="product-info-full">
+                        <span class="product-category">Serum</span>
+                        <h3>Calming Centella Essence</h3>
+                        <p>Essence dengan 80% Centella Asiatica untuk meredakan kemerahan dan memperbaiki skin barrier.</p>
+                        <div class="product-meta">
+                            <div class="rating">⭐⭐⭐⭐⭐ <span>(67)</span></div>
+                            <span class="product-price">Rp 135.000</span>
+                        </div>
+                        <div class="product-tags">
+                            <span>🌿 Vegan</span>
+                            <span>☪️ Halal</span>
+                            <span>💧 Hydrating</span>
+                        </div>
+                        <button class="btn-add-cart">Lihat Detail</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pesan jika tidak ada produk -->
+            <div class="no-products" id="noProducts" style="display: none;">
+                <p>Belum ada produk di kategori ini.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INFO TAMBAHAN -->
+    <section class="product-info-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cara Memilih Produk Nasta</h2>
+                <p>Panduan singkat untuk memilih skincare sesuai kebutuhan kulit berjerawatmu.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <img src="images/icons/step1-icon.jpeg" alt="Langkah 1">
+                    </div>
+                    <h4>Kenali Jenis Kulitmu</h4>
+                    <p>Kulit berminyak butuh produk oil-free, kulit kombinasi butuh keseimbangan hidrasi.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <img src="images/icons/step2-icon.jpeg" alt="Langkah 2">
+                    </div>
+                    <h4>Mulai dari Basic</h4>
+                    <p>Cleanser → Moisturizer → Sunscreen. Tambahkan serum setelah kulit terbiasa.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <img src="images/icons/step3-icon.jpeg" alt="Langkah 3">
+                    </div>
+                    <h4>Patch Test Dulu</h4>
+                    <p>Selalu coba produk di area kecil (belakang telinga) selama 24 jam sebelum pakai di wajah.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <img src="images/icons/step4-icon.jpeg" alt="Langkah 4">
+                    </div>
+                    <h4>Konsisten & Sabar</h4>
+                    <p>Hasil skincare baru terlihat setelah 4-8 minggu pemakaian rutin. Jangan cepat ganti-ganti!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Kosmetik Nasta</h3>
+                <p>Skincare halal, vegan, dan cruelty-free yang diformulasikan khusus untuk kulit berjerawat dan berminyak di Indonesia.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#">Cleanser</a></li>
+                    <li><a href="#">Serum</a></li>
+                    <li><a href="#">Moisturizer</a></li>
+                    <li><a href="#">Sunscreen</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="#">📧 hello@nasta.id</a></li>
+                    <li><a href="#">📱 0821-9059-2926</a></li>
+                    <li><a href="#">📍 Kendari, Indonesia</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kosmetik Nasta. Dibuat untuk Tugas Kuliah Web Development.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
